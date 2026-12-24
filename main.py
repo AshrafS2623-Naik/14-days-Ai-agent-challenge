@@ -1,11 +1,25 @@
 
-from studybuddy.llm import get_llm
+from studybuddy.chains import study_chain
 
-llm = get_llm(temperature=0.3)
 
-reply = llm.invoke([
-    ("system", "You are a patient teacher for absolute beginners."),
-    ("human", "Explain what an LLM is in 3 short lines."),
-])
+topics = [
+    {
+        "level": "college",
+        "topic": "Tokens in Large Language Models (LLMs)"
+    },
+    {
+        "level": "college",
+        "topic": "Temperature parameter in LLM text generation"
+    },
+    {
+        "level": "college",
+        "topic": "Context Window in Large Language Models (LLMs)"
+    },
+]
 
-print(reply.content)
+results = study_chain.batch(topics)
+
+for topic, result in zip(topics, results):
+    print(f"\n===== {topic['topic'].upper()} =====\n")
+    print(result)
+    print("\n" + "-" * 50)
