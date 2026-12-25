@@ -1,7 +1,7 @@
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-
+from studybuddy.schemas import FlashcardSet, QuizSet
 from studybuddy.llm import get_llm
 
 llm = get_llm()
@@ -53,3 +53,23 @@ study_chain = (
     | llm
     | StrOutputParser()
 )
+def make_flashcards(topic):
+    card_maker = llm.with_structured_output(FlashcardSet)
+
+    result = card_maker.invoke(
+        f"Create exactly 5 beginner-friendly flashcards about {topic}."
+    )
+
+    return result
+
+
+def make_quiz(topic):
+    quiz_maker = llm.with_structured_output(QuizSet)
+
+    result = quiz_maker.invoke(
+        f"""Create exactly 3 beginner-friendly quiz questions about {topic}.
+        Each question must have exactly 4 options.
+        Provide the correct option index from 0 to 3."""
+    )
+
+    return result
