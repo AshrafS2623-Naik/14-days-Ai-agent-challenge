@@ -42,3 +42,7 @@ websockets==17.4
 xxhash==4.1.0
 zstandard==0.26.0
 streamlit==1.69.0
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+pypdf==7.4.2
+beautifulsoup4==4.15.0

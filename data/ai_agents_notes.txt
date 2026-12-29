@@ -1,0 +1,23 @@
+AI AGENTS - STUDY NOTES
+
+An AI agent is a system that observes its environment,
+processes information and takes actions to achieve a goal.
+
+LLMs can act as the reasoning engine of an AI agent.
+
+Important components of an AI agent:
+
+1. Brain: The language model responsible for reasoning.
+2. Tools: Functions or external systems the agent can use.
+3. Memory: Information retained from previous interactions.
+4. Planning: Breaking a task into smaller steps.
+5. Action: Executing the selected task.
+
+ReAct stands for Reasoning and Acting.
+
+The ReAct approach combines reasoning traces with actions.
+An agent can think about a task, use a tool, observe
+the result and continue reasoning.
+
+Examples of AI agents include research assistants,
+coding assistants and customer support agents.

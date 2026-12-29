@@ -1,59 +1,120 @@
 
 # StudyBuddy 📚
 
-Your Personal AI Study Companion
+### Your Personal AI Study Companion
 
-StudyBuddy is an AI-powered study assistant designed to help learners understand concepts, revise topics, and practice through interactive flashcards.
+StudyBuddy is an AI-powered study assistant that helps learners understand concepts, revise topics, generate flashcards, and summarise study materials.
 
-Built with Python, LangChain, and Streamlit as part of the 14 Days of AI Agents Challenge.
+Built with Python, LangChain and Streamlit as part of the **14 Days of AI Agents Challenge**.
 
+## Application Preview
 
-// Features
+### Day 08 — Document Intelligence
 
-- **AI Chat:** Ask questions and maintain conversational context.
-- **Explain:** Get simple explanations and three revision points.
-- **Flashcards:** Generate five structured flashcards for any topic.
-- **Personalized Learning:** Beginner, Intermediate, and Advanced levels.
-- **Multiple LLM Providers:** Supports Groq and Ollama.
-- **Conversation History:** Maintains recent chat history using Streamlit session state.
+![StudyBuddy Day 08](assets/Day08-preview.png)
 
-// Tech Stack
+### Day 07 — Original StudyBuddy Interface
 
-- Python
-- Streamlit
-- LangChain
-- Groq
-- Ollama
-- Pydantic
+![StudyBuddy Day 07](assets/Day07-preview.png)
 
+## Features
 
-// Getting Started
-1. Clone the repository
+### AI Learning
+- **AI Chat:** Conversational study assistance with history management.
+- **Explain:** Understand technical topics with simple explanations and revision points.
+- **Flashcards:** Generate five structured flashcards for active recall.
+
+### Document Intelligence
+- **PDF Loading:** Extract text and metadata from PDF pages.
+- **Text Loading:** Read TXT study notes.
+- **Web Loading:** Import content from public web pages.
+- **Document Library:** Browse loaded documents and inspect metadata.
+- **Stuff Summarisation:** Summarise short documents in one LLM request.
+- **Map-Reduce Summarisation:** Process long documents in chunks and combine their summaries.
+- **Export:** Download generated summaries as Markdown.
+
+### Personalised Learning
+- Beginner, Intermediate and Advanced learning levels.
+- Custom StudyBuddy personality.
+- Recent conversation history.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming |
+| Streamlit | Web application |
+| LangChain | LLM workflows |
+| Groq | Cloud LLM inference |
+| Ollama | Local LLM inference |
+| Pydantic | Structured outputs |
+| PyPDF | PDF processing |
+| BeautifulSoup | Web-page parsing |
+
+## Project Structure
+
+```text
+14-Days-of-AI-Agents/
+│
+├── assets/
+│   └── studybuddy-preview.png
+│
+├── data/
+│   ├── ai_agents_notes.txt
+│   └── react_paper.pdf
+│
+├── daily/
+│   ├── day01.md
+│   ├── day02.md
+│   ├── day03.md
+│   ├── day04.md
+│   ├── day06.md
+│   ├── day07.md
+│   └── day08.md
+│
+├── studybuddy/
+│   ├── llm.py
+│   ├── chat.py
+│   ├── chains.py
+│   ├── loaders.py
+│   └── schemas.py
+│
+├── app.py
+├── chat_app.py
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AshrafS2623-Naik/14-days-Ai-agent-challenge.git
+
 cd 14-days-Ai-agent-challenge
 ```
 
-2. Create a virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate on Windows:
 
 ```powershell
 .venv\Scripts\activate
 ```
 
-3. Install dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Configure environment variables
+### 4. Configure environment variables
 
 Create a `.env` file in the project root.
 
@@ -70,42 +131,49 @@ For Ollama:
 LLM_PROVIDER=ollama
 ```
 
-Keep your API key private. Never commit `.env` to GitHub.
+Use only one `LLM_PROVIDER` setting at a time.
 
-5. Run StudyBuddy
+Keep your API key private. Never upload `.env` to GitHub.
+
+### 5. Run StudyBuddy
 
 ```bash
 streamlit run app.py
 ```
 
-// Project Structure
+## Summarisation Methods
 
-```text
-14-Days-of-AI-Agents/
-│
-├── assets/
-│   └── studybuddy-preview.png
-│
-├── daily/
-├── studybuddy/
-│   ├── llm.py
-│   ├── chat.py
-│   ├── chains.py
-│   └── schemas.py
-│
-├── app.py
-├── chat_app.py
-├── main.py
-├── requirements.txt
-└── README.md
-```
+### Stuff
 
-// Current Version
+Combines the complete document into one prompt.
 
-**StudyBuddy v0.1**
+Best suited for shorter documents that fit within the model's context window.
 
-Initial Streamlit web application with AI chat, topic explanations, and flashcard generation.
+### Map-Reduce
+
+Divides a long document into smaller chunks, summarises each chunk, and combines the intermediate summaries.
+
+Best suited for longer documents.
+
+## Sample Study Materials
+
+The `data/` folder contains:
+
+- `react_paper.pdf` — ReAct research paper.
+- `ai_agents_notes.txt` — AI Agents study notes.
+
+## Project Release
+
+**StudyBuddy v0.1** — Initial Streamlit application release.
+
+Day 08 extends StudyBuddy with document loading and long-document summarisation.
+
+## Developer
+
+Built as part of the 14 Days of AI Agents Challenge.
+
+GitHub: https://github.com/AshrafS2623-Naik
 
 ---
 
-Built with curiosity and a passion for learning.
+*Built with curiosity and a passion for learning.*
