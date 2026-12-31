@@ -8,6 +8,13 @@ from langchain_core.messages import AIMessage, HumanMessage
 from studybuddy.chat import SYSTEM_MESSAGE, chat
 from studybuddy.chains import make_flashcards, study_chain, summarise_documents
 from studybuddy.loaders import load_all, load_uploaded_file, load_web_page
+from studybuddy.rag import create_rag_chain, ask_notes
+
+
+@st.cache_resource(show_spinner="Loading your notes and search index...")
+def get_cached_rag_chain():
+    """Create the document-grounded RAG chain once per app process."""
+    return create_rag_chain(k=4)
 
 
 # ------------------------------------------------------------
@@ -210,6 +217,9 @@ if "active_page" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = [SYSTEM_MESSAGE]
 
+if "rag_history" not in st.session_state:
+    st.session_state.rag_history = []
+
 if "explanation" not in st.session_state:
     st.session_state.explanation = None
 
@@ -308,6 +318,7 @@ with st.sidebar:
 
     navigation = [
         ("Chat", "💬"),
+        ("Ask my notes", "⌕"),
         ("Explain", "✦"),
         ("Flashcards", "▤"),
         ("Documents", "▣"),
@@ -327,11 +338,12 @@ with st.sidebar:
     st.divider()
     st.markdown("##### QUICK INFO")
     st.caption("AI-powered learning companion")
-    st.caption("Chat · Understand · Revise · Summarise")
+    st.caption("Chat · Ask notes · Understand · Revise · Summarise")
     st.divider()
 
     if st.button("Clear conversation", use_container_width=True):
         st.session_state.history = [SYSTEM_MESSAGE]
+        st.session_state.rag_history = []
         st.rerun()
 
     st.markdown(
@@ -377,6 +389,93 @@ if page == "Chat":
                 st.write(reply)
         except Exception as error:
             st.error(f"Something went wrong: {error}")
+
+
+# ------------------------------------------------------------
+# Ask my notes workspace: retrieval-augmented answers with sources
+# ------------------------------------------------------------
+
+elif page == "Ask my notes":
+    render_page_header(
+        "DOCUMENT-GROUNDED LEARNING",
+        "Ask my notes.",
+        "Ask questions about your study materials. StudyBuddy uses retrieved passages and shows where they came from.",
+    )
+    st.divider()
+
+    st.info(
+        "This mode currently searches the documents indexed from your project's "
+        "data/ folder. Answers are grounded in those documents, not in the "
+        "general knowledge of the language model. Text files do not have page numbers."
+    )
+
+    # Render the existing RAG conversation.
+    for entry in st.session_state.rag_history:
+        if entry["role"] == "user":
+            with st.chat_message("user"):
+                st.write(entry["content"])
+        else:
+            with st.chat_message("assistant"):
+                st.markdown(entry["answer"])
+
+                sources = entry.get("sources", [])
+                if sources:
+                    with st.expander("Sources used", expanded=False):
+                        for source in sources:
+                            source_name = str(source.get("source", "Unknown source"))
+                            # Support both Windows and POSIX-style source paths.
+                            display_name = source_name.replace("\\", "/").rsplit("/", 1)[-1]
+                            st.markdown(
+                                f"- **{display_name}** · {source.get('page_label', 'Page unavailable')}"
+                            )
+                elif "i don't know from these notes" not in entry["answer"].lower():
+                    st.caption("No source passages were returned for this answer.")
+
+    question = st.chat_input(
+        "Ask a question about your notes...",
+        key="rag_chat_input",
+    )
+
+    if question:
+        st.session_state.rag_history.append({
+            "role": "user",
+            "content": question,
+        })
+
+        with st.chat_message("user"):
+            st.write(question)
+
+        try:
+            with st.chat_message("assistant"):
+                with st.spinner("Searching your notes and preparing an answer..."):
+                    rag_chain = get_cached_rag_chain()
+                    result = ask_notes(question, rag_chain)
+
+                answer = result["answer"]
+                sources = result["sources"]
+
+                st.markdown(answer)
+
+                if sources:
+                    with st.expander("Sources used", expanded=True):
+                        for source in sources:
+                            source_name = str(source.get("source", "Unknown source"))
+                            display_name = source_name.replace("\\", "/").rsplit("/", 1)[-1]
+                            st.markdown(
+                                f"- **{display_name}** · {source.get('page_label', 'Page unavailable')}"
+                            )
+                elif "i don't know from these notes" not in answer.lower():
+                    st.caption("No source passages were returned for this answer.")
+
+            st.session_state.rag_history.append({
+                "role": "assistant",
+                "answer": answer,
+                "sources": sources,
+            })
+
+        except Exception as error:
+            st.error(f"Unable to search your notes: {error}")
+
 
 
 # ------------------------------------------------------------

@@ -168,6 +168,15 @@ The `data/` folder contains:
 
 Day 08 extends StudyBuddy with document loading and long-document summarisation.
 
+### Document-Grounded Question Answering (RAG)
+
+- Ask questions about your study documents.
+- Semantic retrieval using ChromaDB.
+- Context-grounded answers using Groq.
+- Hugging Face sentence embeddings.
+- Source references with PDF page numbers.
+- Relevance filtering and fallback responses when answers are unavailable.
+
 ## Developer
 
 Built as part of the 14 Days of AI Agents Challenge.
