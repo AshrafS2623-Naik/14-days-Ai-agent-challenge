@@ -1,5 +1,4 @@
-
-# StudyBuddy 📚
+# StudyBuddy
 
 ### Your Personal AI Study Companion
 
@@ -40,51 +39,18 @@ Built with Python, LangChain and Streamlit as part of the **14 Days of AI Agents
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming |
-| Streamlit | Web application |
-| LangChain | LLM workflows |
-| Groq | Cloud LLM inference |
-| Ollama | Local LLM inference |
-| Pydantic | Structured outputs |
-| PyPDF | PDF processing |
-| BeautifulSoup | Web-page parsing |
+| Technology    | Purpose             |
+|            ---|                  ---|
+| Python        | Core programming    |
+| Streamlit     | Web application     |
+| LangChain     | LLM workflows       |
+| Groq          | Cloud LLM inference |
+| Ollama        | Local LLM inference |
+| Pydantic      | Structured outputs  |
+| PyPDF         | PDF processing      |
+| BeautifulSoup | Web-page parsing    |
 
-## Project Structure
 
-```text
-14-Days-of-AI-Agents/
-│
-├── assets/
-│   └── studybuddy-preview.png
-│
-├── data/
-│   ├── ai_agents_notes.txt
-│   └── react_paper.pdf
-│
-├── daily/
-│   ├── day01.md
-│   ├── day02.md
-│   ├── day03.md
-│   ├── day04.md
-│   ├── day06.md
-│   ├── day07.md
-│   └── day08.md
-│
-├── studybuddy/
-│   ├── llm.py
-│   ├── chat.py
-│   ├── chains.py
-│   ├── loaders.py
-│   └── schemas.py
-│
-├── app.py
-├── chat_app.py
-├── main.py
-├── requirements.txt
-└── README.md
-```
 
 ## Getting Started
 
@@ -176,6 +142,17 @@ Day 08 extends StudyBuddy with document loading and long-document summarisation.
 - Hugging Face sentence embeddings.
 - Source references with PDF page numbers.
 - Relevance filtering and fallback responses when answers are unavailable.
+
+### AI Workflow Automation with n8n
+
+- Built a visual AI research brief generator.
+- Integrated Wikipedia through HTTP Request.
+- Structured API responses using JSON expressions.
+- Connected Groq GPT-OSS 120B through Basic LLM Chain.
+- Generated three concise study points from article content.
+- Exported the workflow for reuse.
+
+Workflow: `n8n/day12-intro-workflow.json`
 
 ## Developer
 

@@ -1,0 +1,218 @@
+{
+  "name": "Studybuddy | AI Research Brief Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "50d4ecf1-9896-4eb0-9b76-dccddf42c498",
+      "name": "01 · Launch Research"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Transformer_(deep_learning_architecture)",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "StudyBuddy-Day12/1.0 (https://github.com/AshrafS2623-Naik/14-days-Ai-agent-challenge)"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "764525ea-ba04-403e-8b86-bf352c44eb26",
+      "name": "02 · Fetch Knowledge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "79d4673a-5502-478b-9852-6b246657b5a1",
+              "name": "=topic",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "56f81454-9405-4723-b101-778aacc4df7a",
+              "name": "source",
+              "value": "Wikipedia",
+              "type": "string"
+            },
+            {
+              "id": "3ca4b2dc-29bf-4c06-b2dd-069a33309994",
+              "name": "=summary",
+              "value": "={{ $json.extract }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "98581065-c7e5-47a9-b028-57242407aafb",
+      "name": "03 · Structure Context"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        608,
+        208
+      ],
+      "id": "8ce4c395-e271-4b2f-bc9b-b6437012ce22",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "gnqXwSB8CJxvlM0F",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=StudyBuddy — Research Brief Prompt\n\nYou are StudyBuddy, an intelligent study assistant.\n\nCreate exactly 3 clear, concise and informative bullet points based only on the supplied article.\n\nTopic: {{ $json.topic }}\n\nSource: {{ $json.source }}\n\nArticle content:\n{{ $json.summary }}\n\nInstructions:\n- Explain the most important concepts.\n- Use simple, student-friendly language.\n- Avoid unnecessary technical jargon.\n- Do not introduce information that is not present in the article.\n- Keep each bullet point to 1–2 sentences.\n- Include a suitable heading.\n- End with the source name.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        0
+      ],
+      "id": "e46d05b6-56f2-4851-81ab-85d2ef6c7895",
+      "name": "04 · Generate Study Notes"
+    },
+    {
+      "parameters": {
+        "content": "Section 01 — Source\nRESEARCH INPUT\n\nManual trigger starts the workflow. HTTP Request retrieves article data from Wikipedia.",
+        "height": 144,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1104,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "54a89d07-4298-48d7-a9b3-e08c8be5e711",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Section 02 — Processing\nDATA TRANSFORMATION\n\nEdit Fields extracts the article title, source and summary using JSON expressions.",
+        "height": 128,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1104,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "c6860e1b-e04c-451c-bf1c-9106036773dd",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Section 03 — Intelligence\nAI GENERATION\n\nGroq processes the structured article and generates three concise, student-friendly study points",
+        "height": 144,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1104,
+        208
+      ],
+      "typeVersion": 1,
+      "id": "bb6f439f-9842-4c09-b182-118a8fdbad1c",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "01 · Launch Research": {
+      "main": [
+        [
+          {
+            "node": "02 · Fetch Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Fetch Knowledge": {
+      "main": [
+        [
+          {
+            "node": "03 · Structure Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · Structure Context": {
+      "main": [
+        [
+          {
+            "node": "04 · Generate Study Notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "04 · Generate Study Notes",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "307b82e6-e83b-41c8-b2a4-7e2339f1cfaf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ca5e9cac1d3767bd2876b5e3105b6594d4d5bc05b4493067b095625e6f93cfc9"
+  },
+  "nodeGroups": [],
+  "id": "vW6dBYh7qJUTfi9s",
+  "tags": []
+}
